@@ -94,8 +94,6 @@ in
           autoload -Uz url-quote-magic
           zle -N self-insert url-quote-magic
 
-          zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
-
           # autocompletion using arrow keys (based on history)
           bindkey '\e[A' history-search-backward
           bindkey '\e[B' history-search-forward

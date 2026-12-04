@@ -1,4 +1,3 @@
-# Tmux terminal multiplexer module with namespace support
 { lib, pkgs, config, namespace, darwinConfig ? null, ... }:
 
 with lib;

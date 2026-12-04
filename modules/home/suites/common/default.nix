@@ -13,7 +13,6 @@ let
     "ghostty"
     "herdr"
     "lazygit"
-    "tmux"
     "yazi"
   ];
 in
@@ -50,10 +49,6 @@ in
         };
 
         lazygit = mkIf (elem "lazygit" (subtractLists cfg.excludeModules cfg.modules)) {
-          enable = true;
-        };
-
-        tmux = mkIf (elem "tmux" (subtractLists cfg.excludeModules cfg.modules)) {
           enable = true;
         };
 
