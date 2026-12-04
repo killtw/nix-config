@@ -12,7 +12,10 @@ in
     email = mkStrOpt "killtw@gmail.com" "The email of the user.";
     fullName = mkStrOpt "Karl Li" "The full name of the user.";
     uid = mkOpt (types.nullOr types.int) 501 "The uid for the user account.";
-    hostname = mkStrOpt "mini" "The hostname for this system.";
+    hostname = lib.mkOption {
+      type = types.str;
+      description = "The hostname for this system. Must be set in each host configuration.";
+    };
   };
 
   config = {

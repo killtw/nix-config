@@ -14,7 +14,3 @@ nix build '.#homeConfigurations."killtw@m4".activationPackage' --no-link
 新增模組時先用 `git add <path>` 讓 flake 看得到檔案。選項名稱、型別與預設值可查 [Darwin 模組](modules/darwin) 和 [Home Manager 模組](modules/home)。
 
 單次提交可用 `git -c core.hooksPath=.githooks commit` 啟用標題檢查。
-
-## 容器與服務診斷
-
-- Colima 的 Watchtower 使用 `com.centurylinklabs.watchtower.enable=true` 選取容器。用 `watchtower-status` 檢查 runtime 與標籤。

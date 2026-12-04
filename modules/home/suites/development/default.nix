@@ -13,7 +13,6 @@ let
     "kubectl"
     "helm"
     "awscli"
-    "colima"
   ];
 in
 {
