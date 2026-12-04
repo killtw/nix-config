@@ -31,6 +31,19 @@ in
           opts = { colorscheme = "nord"; };
         }
         ];
+
+        # lazyvim-nix's owner--repo paths break lazy.nvim's Plugin.find autoload.
+        # Put trouble on runtimepath before lualine calls require("trouble").statusline.
+        lualine = inputs.lazyvim.lib.lazyConfig [
+          {
+            plugin = "nvim-lualine/lualine.nvim";
+            dependencies = [ "folke/trouble.nvim" ];
+          }
+          {
+            plugin = "folke/trouble.nvim";
+            lazy = false; # Direct statusline calls can precede lualine's VeryLazy event.
+          }
+        ];
       };
     };
 
