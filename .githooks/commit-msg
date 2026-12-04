@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+subject=$(sed -n '1p' "$1")
+pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([[:alnum:]][[:alnum:]_./-]*\))?!?: [^[:space:]](.*[^[:space:].])?$'
+if ! printf '%s\n' "$subject" | grep -Eq "$pattern" || [ "${subject%.}" != "$subject" ]; then
+    echo 'Expected type(scope): subject or type: subject, without a final period' >&2
+    exit 1
+fi
