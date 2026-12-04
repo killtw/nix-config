@@ -13,7 +13,6 @@
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
     # Development tools
-    devbox.url = "github:jetify-com/devbox";
     lazyvim.url = "github:pfassina/lazyvim-nix";
 
     # Input follows
@@ -25,7 +24,11 @@
 
   outputs = inputs:
     inputs.snowfall-lib.mkFlake {
-      inherit inputs;
+      inputs = inputs // {
+        # Snowfall probes legacyPackages.x86_64-linux.nix for channels.
+        # Home Manager exposes its CI tests there, so skip that probe.
+        home-manager = builtins.removeAttrs inputs.home-manager [ "legacyPackages" ];
+      };
       src = ./.;
 
       # Configure Snowfall Lib
