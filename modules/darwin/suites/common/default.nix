@@ -36,7 +36,6 @@ in
 
       casks = [
         "arc"
-        "chatgpt"
         "codex"
         "grok-bot"
         "driceroland/tap/search"
