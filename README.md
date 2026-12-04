@@ -18,4 +18,3 @@ nix build '.#homeConfigurations."killtw@m4".activationPackage' --no-link
 ## 容器與服務診斷
 
 - Colima 的 Watchtower 使用 `com.centurylinklabs.watchtower.enable=true` 選取容器。用 `watchtower-status` 檢查 runtime 與標籤。
-- Scrypted 的本機入口與日誌見 [Scrypted](modules/home/services/scrypted/README.md)。
