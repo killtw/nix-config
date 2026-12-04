@@ -31,11 +31,11 @@ in
       #   https://github.com/NixOS/nix/issues/7273
       # "error: cannot link '/nix/store/.tmp-link-xxxxx-xxxxx' to '/nix/store/.links/xxxx': File exists"
       settings = {
+        auto-optimise-store = false;
         experimental-features = [ "nix-command" "flakes" ];
       };
 
       extraOptions = ''
-        auto-optimise-store = true
         experimental-features = nix-command flakes
       '' + lib.optionalString (pkgs.stdenv.hostPlatform.system == "aarch64-darwin") ''
         extra-platforms = x86_64-darwin aarch64-darwin

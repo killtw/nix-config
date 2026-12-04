@@ -14,8 +14,13 @@ for line in Path(conf).read_text().splitlines():
     settings[key.strip()].append(" ".join(value.split()))
 
 for key, values in settings.items():
-    if len(set(values)) > 1 and (key, values) != ("auto-optimise-store", ["false", "true"]):
+    if len(set(values)) > 1:
         sys.exit(f"{host}: contradictory assignments for {key}: {values}")
 
-if Path(effective).read_text().strip() != settings["auto-optimise-store"][-1]:
-    sys.exit(f"{host}: effective auto-optimise-store differs from final assignment")
+wanted = settings.get("auto-optimise-store")
+if not wanted or set(wanted) != {"false"}:
+    sys.exit(f"{host}: auto-optimise-store must be consistently false, got {wanted}")
+
+effective_value = Path(effective).read_text().strip()
+if effective_value != "false":
+    sys.exit(f"{host}: effective auto-optimise-store is {effective_value}, expected false")
