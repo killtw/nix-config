@@ -18,6 +18,4 @@ nix build '.#homeConfigurations."killtw@m4".activationPackage' --no-link
 ## 容器與服務診斷
 
 - Colima 的 Watchtower 使用 `com.centurylinklabs.watchtower.enable=true` 選取容器。用 `watchtower-status` 檢查 runtime 與標籤。
-- Podman 使用 `io.containers.autoupdate=registry`。用 `podman-status` 確認 machine 與容器狀態。
-- 切換 OrbStack 前先確認 Docker context 指向預期的引擎。可用 `docker context show` 查看目前選擇。
 - Scrypted 的本機入口與日誌見 [Scrypted](modules/home/services/scrypted/README.md)。
