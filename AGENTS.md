@@ -147,7 +147,7 @@ mkDarwinSuiteOptions "name" modules   # Darwin suites (with extraTaps/Brews/Cask
 │       │   ├── development/  # git, direnv, kubectl, helm
 │       │   ├── shell/     # zsh
 │       │   ├── system/    # bat, eza, fzf, starship, zoxide
-│       │   └── terminal/  # alacritty, tmux
+│       │   └── terminal/  # ghostty, tmux
 │       ├── services/      # scrypted
 │       ├── suites/        # common, development
 │       └── user/          # Home Manager user config

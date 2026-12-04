@@ -10,7 +10,6 @@ let
   # Available common modules
   availableModules = [
     "direnv"
-    "alacritty"
     "ghostty"
     "herdr"
     "lazygit"
@@ -42,10 +41,6 @@ in
       };
 
       terminal = {
-        alacritty = mkIf (elem "alacritty" (subtractLists cfg.excludeModules cfg.modules)) {
-          enable = true;
-        };
-
         ghostty = mkIf (elem "ghostty" (subtractLists cfg.excludeModules cfg.modules)) {
           enable = true;
         };

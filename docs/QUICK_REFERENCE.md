@@ -39,7 +39,7 @@ nix-instantiate --parse path/to/file.nix
 ### Suites 套件
 | 套件 | 命名空間 | 包含工具 |
 |------|----------|----------|
-| Common | `${namespace}.suites.common` | git, direnv, zsh, bat, eza, fzf, zoxide, starship, alacritty, tmux |
+| Common | `${namespace}.suites.common` | git, direnv, zsh, bat, eza, fzf, zoxide, starship, ghostty, tmux |
 | Development | `${namespace}.suites.development` | kubectl, helm, awscli, gcp, colima |
 
 ### Development 開發工具
@@ -62,7 +62,6 @@ nix-instantiate --parse path/to/file.nix
 ### Terminal 終端工具
 | 工具 | 命名空間 | 描述 |
 |------|----------|------|
-| Alacritty | `${namespace}.programs.terminal.alacritty` | GPU 加速終端 |
 | Tmux | `${namespace}.programs.terminal.tmux` | 終端多工器 |
 
 ### Shell 配置
@@ -121,13 +120,7 @@ ${namespace} = {
       };
     };
     
-    terminal.alacritty = {
-      enable = true;
-      extraConfig = {
-        font.size = 12.0;
-        window.opacity = 0.9;
-      };
-    };
+    terminal.tmux.enable = true;
   };
 };
 ```
@@ -138,8 +131,7 @@ ${namespace} = {
 ```nix
 ${namespace}.suites.common = {
   enable = true;
-  modules = [ "git" "zsh" "alacritty" ];     # 只啟用指定模組
-  excludeModules = [ "tmux" ];               # 排除特定模組
+  modules = [ "direnv" "tmux" ];     # 只啟用指定模組
 };
 ```
 

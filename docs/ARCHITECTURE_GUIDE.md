@@ -84,7 +84,6 @@
 **路徑**: `modules/home/programs/terminal/`
 **命名空間**: `killtw.programs.terminal`
 
-- **alacritty**: GPU 加速終端模擬器
 - **tmux**: 終端多工器
 
 #### Cloud 雲端工具
@@ -105,7 +104,7 @@
 - git, direnv (開發基礎)
 - zsh (現代化 shell)
 - bat, eza, fzf, zoxide, starship (系統工具)
-- alacritty, tmux (終端工具)
+- ghostty, tmux (終端工具)
 
 #### Development Suite
 包含進階開發工具：

@@ -122,7 +122,6 @@ Darwin Suites 提供模組化的 macOS 應用程式管理，每個 suite 包含�
 - **Zsh**: 功能豐富的 shell，包含插件和自動補全
 
 #### 💻 終端工具 (Terminal)
-- **Alacritty**: GPU 加速的現代終端模擬器
 - **Tmux**: 強大的終端多工器
 
 #### ☁️ 雲端工具 (Cloud)
@@ -224,12 +223,6 @@ ${namespace} = {
     development.git = {
       userName = "Custom Name";
       userEmail = "custom@email.com";
-    };
-    terminal.alacritty = {
-      extraConfig = {
-        font.size = 12.0;
-        window.opacity = 0.9;
-      };
     };
   };
 };

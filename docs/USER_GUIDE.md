@@ -63,7 +63,7 @@
 - **開發基礎**: git, direnv
 - **現代化 shell**: zsh
 - **系統工具**: bat, eza, fzf, zoxide, starship
-- **終端工具**: alacritty, tmux
+- **終端工具**: ghostty, tmux
 
 **啟用方式**:
 ```nix
@@ -84,7 +84,7 @@ ${namespace}.suites.development.enable = true;
 ```nix
 ${namespace}.suites.common = {
   enable = true;
-  modules = [ "git" "zsh" "alacritty" ];  # 只啟用指定模組
+  modules = [ "direnv" "tmux" ];  # 只啟用指定模組
 };
 
 # 或者排除特定模組
@@ -131,18 +131,6 @@ ${namespace}.programs.shell.zsh = {
   };
   extraConfig = {
     # 額外的 zsh 配置
-  };
-};
-```
-
-#### Alacritty 配置
-```nix
-${namespace}.programs.terminal.alacritty = {
-  enable = true;
-  extraConfig = {
-    # 覆蓋預設配置
-    font.size = 12.0;
-    window.opacity = 0.9;
   };
 };
 ```
@@ -243,21 +231,6 @@ ${namespace}.programs.terminal.tmux = {
       
       cloud = {
         awscli.enable = true;
-      };
-      
-      # 自定義 alacritty
-      terminal.alacritty = {
-        enable = true;
-        extraConfig = {
-          font = {
-            size = 13.0;
-            normal.family = "JetBrains Mono";
-          };
-          window = {
-            opacity = 0.95;
-            padding = { x = 20; y = 18; };
-          };
-        };
       };
     };
   };
