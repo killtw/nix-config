@@ -27,14 +27,10 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Eza" cfg;
-
     programs.eza = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.eza;
 
-      enableZshIntegration = true;
       git = cfg.enableGit;
       icons = cfg.enableIcons;
 

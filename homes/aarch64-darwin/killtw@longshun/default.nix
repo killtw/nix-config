@@ -1,5 +1,3 @@
-{ config, lib, namespace, ... }:
-
 {
   killtw = {
     suites = {
@@ -7,12 +5,7 @@
       development.enable = true;
     };
 
-    user = {
-      enable = true;
-      name = "killtw";
-      fullName = "Karl Li";
-      email = "killtw@gmail.com";
-    };
+    user.enable = true;
   };
 
   home.stateVersion = "26.11";

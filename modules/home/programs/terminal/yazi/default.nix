@@ -10,12 +10,9 @@ in
   options.${namespace}.programs.terminal.yazi = mkTerminalOptions "Yazi";
 
   config = mkIf cfg.enable {
-    assertions = mkAppAssertions "Yazi" cfg;
-
     programs.yazi = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.yazi;
-      enableZshIntegration = true;
     };
   };
 }

@@ -25,14 +25,9 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Direnv" cfg;
-
     programs.direnv = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.direnv;
-
-      enableZshIntegration = true;
 
       silent = cfg.silent;
 

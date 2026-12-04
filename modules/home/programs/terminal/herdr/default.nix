@@ -1,7 +1,6 @@
 { lib, pkgs, config, namespace, darwinConfig ? null, ... }:
 
 with lib;
-with lib.${namespace};
 
 let
   cfg = config.${namespace}.programs.terminal.herdr;
@@ -16,12 +15,9 @@ let
   tomlFormat = pkgs.formats.toml { };
 in
 {
-  options.${namespace}.programs.terminal.herdr = mkTerminalOptions "Herdr";
+  options.${namespace}.programs.terminal.herdr.enable = mkEnableOption "Herdr terminal application";
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Herdr" cfg;
-
     programs.herdr = {
       enable = true;
       package = null;

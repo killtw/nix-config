@@ -10,8 +10,6 @@ in
 {
   options.${namespace}.programs.development.helm = mkDevelopmentToolOptions "Helm" // {
     # Helm-specific options
-    enableCompletion = mkBoolOpt true "Enable shell completion";
-
     repositories = mkListOpt (types.submodule {
       options = {
         name = mkOption {
@@ -46,8 +44,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Helm" cfg ++ [
+    assertions = [
       {
         assertion = all (repo: repo.name != "" && repo.url != "") cfg.repositories;
         message = "All Helm repositories must have non-empty name and url";
@@ -105,7 +102,7 @@ in
       HELM_CONFIG_HOME = "~/.config/helm";
       HELM_CACHE_HOME = "~/.cache/helm";
       HELM_DATA_HOME = "~/.local/share/helm";
-    } // (mapAttrs (name: value: value) cfg.settings) // (optionalAttrs cfg.enableHelmfile {
+    } // cfg.settings // (optionalAttrs cfg.enableHelmfile {
       # Helmfile configuration
       HELMFILE_HELM3 = "1";
       HELMFILE_CACHE_HOME = "~/.cache/helmfile";

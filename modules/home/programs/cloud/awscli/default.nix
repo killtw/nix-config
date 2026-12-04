@@ -10,8 +10,6 @@ in
 {
   options.${namespace}.programs.cloud.awscli = mkCloudToolOptions "AWS CLI" // {
     # AWS CLI-specific options
-    enableCompletion = mkBoolOpt true "Enable shell completion";
-
     defaultOutput = mkEnumOpt [ "json" "yaml" "yaml-stream" "text" "table" ] "json"
       "Default output format";
 
@@ -26,18 +24,9 @@ in
     maxBandwidth = mkStrOptNull "Maximum bandwidth for transfers";
 
     cliHistoryEnabled = mkBoolOpt true "Enable CLI history";
-
-    aliases = mkOption {
-      type = types.attrsOf types.str;
-      default = {};
-      description = "Shell aliases for AWS CLI";
-    };
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "AWS CLI" cfg;
-
     home.packages = [
       (mkPackageWithFallback cfg pkgs.awscli2)
       # JSON processing
@@ -81,7 +70,5 @@ in
     }) // (optionalAttrs (cfg.profile != null) {
       AWS_PROFILE = cfg.profile;
     });
-
-
   };
 }

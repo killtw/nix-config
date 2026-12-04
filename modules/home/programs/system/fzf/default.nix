@@ -35,14 +35,9 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Fzf" cfg;
-
     programs.fzf = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.fzf;
-
-      enableZshIntegration = true;
 
       defaultCommand = cfg.defaultCommand;
       defaultOptions = cfg.defaultOptions ++ [

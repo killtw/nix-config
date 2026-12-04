@@ -11,8 +11,6 @@ in
   options.${namespace}.programs.terminal.ghostty = mkTerminalOptions "Ghostty";
 
   config = mkIf cfg.enable {
-    assertions = mkAppAssertions "Ghostty" cfg;
-
     programs.ghostty = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.ghostty-bin;
@@ -95,8 +93,6 @@ in
 
       installVimSyntax = true;
       installBatSyntax = true;
-
-      enableZshIntegration = true;
     };
   };
 }

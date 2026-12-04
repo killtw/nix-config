@@ -9,7 +9,6 @@ in
 {
   options.${namespace}.user = {
     name = mkStrOpt "killtw" "The user account.";
-    email = mkStrOpt "killtw@gmail.com" "The email of the user.";
     fullName = mkStrOpt "Karl Li" "The full name of the user.";
     uid = mkOpt (types.nullOr types.int) 501 "The uid for the user account.";
     hostname = lib.mkOption {

@@ -1,8 +1,6 @@
 # Home Manager specific library functions
 { lib, ... }:
 
-with lib;
-
 {
   # Common options for terminal applications
   mkTerminalOptions = appName: {
@@ -12,30 +10,6 @@ with lib;
       type = lib.types.nullOr lib.types.package;
       default = null;
       description = "Package to use for ${appName}. If null, uses the default from nixpkgs.";
-    };
-
-    fontSize = lib.mkOption {
-      type = lib.types.float;
-      default = 11.0;
-      description = "Font size for ${appName}";
-    };
-
-    fontFamily = lib.mkOption {
-      type = lib.types.str;
-      default = "SauceCodePro Nerd Font";
-      description = "Font family for ${appName}";
-    };
-
-    theme = lib.mkOption {
-      type = lib.types.enum [ "dark" "light" "auto" ];
-      default = "dark";
-      description = "Color theme for ${appName}";
-    };
-
-    extraConfig = lib.mkOption {
-      type = lib.types.attrs;
-      default = {};
-      description = "Extra configuration options for ${appName}";
     };
   };
 
@@ -83,12 +57,6 @@ with lib;
       default = null;
       description = "Default profile for ${toolName}";
     };
-
-    extraConfig = lib.mkOption {
-      type = lib.types.attrs;
-      default = {};
-      description = "Extra configuration for ${toolName}";
-    };
   };
 
   # Common options for system tools
@@ -130,22 +98,4 @@ with lib;
       description = "List of modules to exclude from the ${suiteName} suite";
     };
   };
-
-  # Helper to create conditional package installation
-  mkConditionalPackages = condition: packages:
-    if condition then packages else [];
-
-  # Helper to create application assertions
-  mkAppAssertions = appName: cfg: [
-    {
-      assertion = cfg.enable -> (cfg.package != null || true);
-      message = "${appName} is enabled but no package is available";
-    }
-  ];
-
-  # Helper to get package with fallback
-  mkPackageWithFallback = cfg: fallbackPackage:
-    if cfg.package != null then cfg.package else fallbackPackage;
-
-
 }

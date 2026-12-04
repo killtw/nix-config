@@ -1,5 +1,5 @@
 # Darwin Homebrew configuration module
-{ lib, pkgs, config, namespace, inputs, ... }:
+{ lib, pkgs, config, namespace, ... }:
 
 with lib;
 with lib.${namespace};
@@ -54,10 +54,7 @@ in
   config = mkIf cfg.enable {
     nix-homebrew = {
       enable = true;
-      enableRosetta = false;
       user = cfg.username;
-
-      mutableTaps = true;
       autoMigrate = true;
     };
 
@@ -66,7 +63,6 @@ in
 
       onActivation = {
         cleanup = "zap";
-        autoUpdate = false;
         upgrade = true;
       };
     };

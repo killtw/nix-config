@@ -7,7 +7,6 @@ with lib.${namespace};
 let
   cfg = config.${namespace}.suites.system;
 
-  # Available system applications
   availableModules = [
     "airbuddy"
     "betterdisplay"
@@ -16,30 +15,22 @@ let
   ];
 in
 {
-  # Use the Darwin suite options helper from lib
   options.${namespace}.suites.system = mkDarwinSuiteOptions "system" availableModules;
 
   config = mkIf cfg.enable {
     services.tailscale.enable = true;
 
-    # Configure system packages
     environment.systemPackages = with pkgs; [
-      # System packages can be added here
       git
       ripgrep
       wget
-    ] ++ cfg.extraPackages;
+    ];
 
-    # Configure Homebrew
     homebrew = {
-      enable = true;
-
-      taps = [] ++ cfg.extraTaps;
-
       brews = [
         "herdr"
         "mas"
-      ] ++ cfg.extraBrews;
+      ];
 
       casks = [
         "syntax-highlight"
@@ -52,11 +43,11 @@ in
         "popclip"
       ] else []) ++ (if elem "surge" (subtractLists cfg.excludeModules cfg.modules) then [
         "surge"
-      ] else []) ++ cfg.extraCasks;
+      ] else []);
 
       masApps = {
         "The Unarchiver" = 425424353;
-      } // cfg.extraMasApps;
+      };
     };
   };
 }

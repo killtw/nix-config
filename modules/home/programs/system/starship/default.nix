@@ -10,9 +10,6 @@ in
 {
   options.${namespace}.programs.system.starship = mkSystemToolOptions "Starship" // {
     # Starship-specific options
-    preset = mkEnumOpt [ "default" "minimal" "nerd-font" "bracketed-segments" "plain-text" ] "default"
-      "Starship preset configuration";
-
     settings = mkAttrsOpt {
       add_newline = true;
       command_timeout = 10000;
@@ -20,14 +17,9 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Starship" cfg;
-
     programs.starship = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.starship;
-
-      enableZshIntegration = true;
 
       settings = {
         # Global settings

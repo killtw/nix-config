@@ -1,28 +1,20 @@
 # Gaming Suite - Gaming applications and tools
-{ lib, pkgs, config, namespace, ... }:
+{ lib, config, namespace, ... }:
 
 with lib;
-with lib.${namespace};
 
 let
   cfg = config.${namespace}.suites.gaming;
-
-  # Available gaming applications
-  availableModules = [];
 in
 {
-  # Use the Darwin suite options helper from lib
-  options.${namespace}.suites.gaming = mkDarwinSuiteOptions "gaming" availableModules;
+  options.${namespace}.suites.gaming.enable = mkEnableOption "gaming suite";
 
   config = mkIf cfg.enable {
-    # Configure Homebrew
     homebrew = {
-      enable = true;
-
       casks = [
         "sony-ps-remote-play"
         "steam"
-      ] ++ cfg.extraCasks;
+      ];
     };
   };
 }

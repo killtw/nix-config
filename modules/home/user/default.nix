@@ -14,10 +14,6 @@ in
   options.${namespace}.user = {
     enable = mkBoolOpt false "Enable user account configuration";
 
-    email = mkStrOpt "killtw@gmail.com" "The email of the user";
-
-    fullName = mkStrOpt "Karl Li" "The full name of the user";
-
     home = mkOption {
       type = types.nullOr types.str;
       default = home-directory;
@@ -41,14 +37,6 @@ in
         assertion = cfg.home != null;
         message = "${namespace}.user.home must be set";
       }
-      {
-        assertion = cfg.email != "";
-        message = "${namespace}.user.email cannot be empty";
-      }
-      {
-        assertion = cfg.fullName != "";
-        message = "${namespace}.user.fullName cannot be empty";
-      }
     ];
 
     home = {
@@ -57,9 +45,5 @@ in
     };
 
     programs.home-manager.enable = true;
-
-    # Add deprecation warning for old configuration
-    warnings = optional (config.programs.user-config.enable or false)
-      "programs.user-config is deprecated. Use ${namespace}.user instead.";
   };
 }

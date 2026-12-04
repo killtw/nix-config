@@ -31,9 +31,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Zsh" cfg;
-
     programs.zsh = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.zsh;
@@ -47,8 +44,6 @@ in
       history = {
         size = 100000;
         save = 100000;
-        ignoreDups = true;
-        ignoreSpace = true;
         expireDuplicatesFirst = true;
         extended = true;
       };

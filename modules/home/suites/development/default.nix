@@ -1,5 +1,5 @@
 # Development Suite - A comprehensive development environment
-{ lib, pkgs, config, namespace, ... }:
+{ lib, config, namespace, ... }:
 
 with lib;
 with lib.${namespace};

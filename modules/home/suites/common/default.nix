@@ -1,5 +1,5 @@
 # Common Suite - Essential tools for all users
-{ lib, pkgs, config, namespace, ... }:
+{ lib, config, namespace, ... }:
 
 with lib;
 with lib.${namespace};

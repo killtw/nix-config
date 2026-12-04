@@ -1,21 +1,16 @@
-{ config, lib, namespace, pkgs, ... }:
+{ config, lib, namespace, ... }:
 
 with lib;
-with lib.${namespace};
 
 let
   cfg = config.${namespace}.programs.terminal.lazygit;
 in
 {
-  options.${namespace}.programs.terminal.lazygit = mkTerminalOptions "Lazygit";
+  options.${namespace}.programs.terminal.lazygit.enable = mkEnableOption "Lazygit terminal application";
 
   config = mkIf cfg.enable {
-    assertions = mkAppAssertions "Lazygit" cfg;
-
     programs.lazygit = {
       enable = true;
-
-      enableZshIntegration = true;
     };
   };
 }

@@ -10,8 +10,6 @@ in
   options.${namespace}.programs.system.neovim = mkSystemToolOptions "Neovim";
 
   config = mkIf cfg.enable {
-    assertions = mkAppAssertions "Neovim" cfg;
-
     programs.neovim.enable = true;
     programs.lazyvim = {
       enable = true;

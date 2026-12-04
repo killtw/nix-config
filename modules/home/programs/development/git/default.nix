@@ -39,8 +39,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Git" cfg ++ [
+    assertions = [
       {
         assertion = cfg.enableSigning -> (cfg.signingKey != null);
         message = "Git signing is enabled but no signing key is specified";

@@ -14,14 +14,9 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Assertions using lib helper
-    assertions = mkAppAssertions "Zoxide" cfg;
-
     programs.zoxide = {
       enable = true;
       package = mkPackageWithFallback cfg pkgs.zoxide;
-
-      enableZshIntegration = true;
 
       options = cfg.options;
     };
