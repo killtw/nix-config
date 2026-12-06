@@ -23,8 +23,7 @@ in
     home.packages = [
       (mkPackageWithFallback cfg pkgs.kubectl)
     ] ++ cfg.plugins
-      ++ mkConditionalPackages cfg.enableKubectx [ pkgs.kubectx ]
-      ++ mkConditionalPackages cfg.enableKubens [ pkgs.kubectx ]  # kubens is part of kubectx package
+      ++ optional (cfg.enableKubectx || cfg.enableKubens) pkgs.kubectx
       ++ (with pkgs; [
         # YAML processing tools
         yq
