@@ -6,6 +6,7 @@ with lib.${namespace};
 
 let
   cfg = config.${namespace}.homebrew;
+  packageNames = map (pkg: pkg.name) (config.homebrew.brews ++ config.homebrew.casks);
   homebrewCurl = pkgs.writeShellScript "homebrew-curl-global" ''
     #!/bin/bash
     set -euo pipefail
@@ -60,6 +61,7 @@ in
 
     homebrew = {
       enable = true;
+      taps = unique (map builtins.dirOf (filter (hasInfix "/") packageNames));
 
       onActivation = {
         cleanup = "zap";
