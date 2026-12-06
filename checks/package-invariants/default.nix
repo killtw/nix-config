@@ -31,9 +31,8 @@ let
     assert check (withinProfile { zsh = 2; } system) "new duplicate system package output";
     assert check (lib.allUnique tokens) "duplicate Homebrew token: ${lib.concatStringsSep ", " tokens}";
     assert check (lib.allUnique (builtins.attrValues brew.masApps)) "duplicate Mac App Store ID";
-    # These fully qualified casks currently rely on Homebrew resolving the tap.
-    assert check (lib.all (s: lib.elem s [ "driceroland/tap/search" "saffsanity/sill/sill" ]) undeclared)
-      "undeclared Homebrew tap for ${lib.concatStringsSep ", " undeclared}";
+    assert check (undeclared == [])
+      "derive homebrew.taps in modules/darwin/homebrew for ${lib.concatStringsSep ", " undeclared}";
     assert checkHome c.home-manager.users.${user} && checkHome inputs.self.homeConfigurations."${user}@${name}".config;
     true;
 in
