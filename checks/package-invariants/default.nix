@@ -23,7 +23,7 @@ let
       existing = [ "git" "nix-zsh-completions" "ripgrep" "zsh" ];
       allowed = p: lib.elem (pname p) existing && lib.any (q: q.outPath == p.outPath) system;
       brewOverlap = lib.intersectLists tokens (map pname (system ++ packages));
-    in check (withinProfile { jq = 4; yq = 3; kubectx = 2; } packages) "new duplicate home package output"
+    in check (withinProfile { jq = 4; yq = 3; } packages) "declare each home package output once, alongside the options that enable it"
        && check (lib.all (p: !(lib.elem (pname p) overlap) || allowed p) packages)
          "system/home package overlap: ${lib.concatStringsSep ", " overlap}"
        && check (brewOverlap == []) "Homebrew/Nix overlap: ${lib.concatStringsSep ", " brewOverlap}";
