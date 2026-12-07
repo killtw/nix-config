@@ -13,12 +13,14 @@
 
     # Development tools
     lazyvim.url = "github:pfassina/lazyvim-nix";
+    claude-code.url = "github:sadjow/claude-code-nix";
 
     # Input follows
     snowfall-lib.inputs.nixpkgs.follows = "nixpkgs";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     lazyvim.inputs.nixpkgs.follows = "nixpkgs";
+    claude-code.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs:
