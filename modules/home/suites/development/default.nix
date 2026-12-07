@@ -13,6 +13,7 @@ let
     "kubectl"
     "helm"
     "awscli"
+    "claude-code"
   ];
 in
 {
@@ -31,6 +32,10 @@ in
         };
 
         helm = mkIf (elem "helm" (subtractLists cfg.excludeModules cfg.modules)) {
+          enable = true;
+        };
+
+        claude-code = mkIf (elem "claude-code" (subtractLists cfg.excludeModules cfg.modules)) {
           enable = true;
         };
       };
