@@ -27,7 +27,6 @@ in
         "grok-bot"
         "driceroland/tap/search"
         "saffsanity/sill/sill"
-        "magpie"
         "t3-code"
         "vorssaint"
         "zed"
