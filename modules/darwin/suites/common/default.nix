@@ -22,12 +22,8 @@ in
 
       casks = [
         "arc"
-        "chatgpt"
-        "codex"
-        "grok-bot"
         "driceroland/tap/search"
         "saffsanity/sill/sill"
-        "t3-code"
         "vorssaint"
         "zed"
       ];

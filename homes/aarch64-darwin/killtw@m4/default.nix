@@ -1,6 +1,7 @@
 {
   killtw = {
     suites = {
+      ai.enable = true;
       common.enable = true;
       development.enable = true;
     };

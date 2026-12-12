@@ -9,11 +9,6 @@ in
 {
   options.${namespace}.suites.development = {
     enable = mkEnableOption "development suite";
-    extraBrews = mkOption {
-      type = types.listOf types.str;
-      default = [];
-      description = "Additional Homebrew brews for development suite";
-    };
   };
 
   config = mkIf cfg.enable {
@@ -25,7 +20,7 @@ in
     homebrew = {
       brews = [
         "gh"
-      ] ++ cfg.extraBrews;
+      ];
 
       casks = [
         "dbx"
