@@ -1,12 +1,10 @@
 { namespace, ... }: {
   ${namespace} = {
     suites = {
+      ai.enable = true;
       common.enable = true;
       communication.enable = true;
-      development = {
-        enable = true;
-        extraBrews = [ "pi-coding-agent" ];
-      };
+      development.enable = true;
       gaming.enable = true;
       media.enable = true;
       printing.enable = true;
