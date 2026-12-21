@@ -11,7 +11,6 @@ let
     "chatgpt"
     "codex"
     "grok-bot"
-    "orca"
     "pi-coding-agent"
     "t3-code"
   ];
@@ -31,8 +30,6 @@ in
         "codex"
       ] else []) ++ (if elem "grok-bot" (subtractLists cfg.excludeModules cfg.modules) then [
         "grok-bot"
-      ] else []) ++ (if elem "orca" (subtractLists cfg.excludeModules cfg.modules) then [
-        "stablyai/orca/orca"
       ] else []) ++ (if elem "t3-code" (subtractLists cfg.excludeModules cfg.modules) then [
         "t3-code"
       ] else []);
