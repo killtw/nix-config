@@ -21,7 +21,6 @@ in
       ];
 
       casks = [
-        "arc"
         "ardia-browser/tap/ardia"
         "driceroland/tap/search"
         "saffsanity/sill/sill"
