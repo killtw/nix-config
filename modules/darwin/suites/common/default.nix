@@ -22,7 +22,6 @@ in
 
       casks = [
         "ardia-browser/tap/ardia"
-        "driceroland/tap/search"
         "saffsanity/sill/sill"
         "magpie"
         "vorssaint"
